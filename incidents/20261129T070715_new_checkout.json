@@ -1,0 +1,15 @@
+{
+  "flag": "new_checkout",
+  "experiment_id": 2,
+  "at": "2026-11-29T07:07:15.045+00:00",
+  "rollout_call_ms": 175.1,
+  "weights_kept_for_undo": {
+    "2": 50.0
+  },
+  "reason": "Killed by Requiem after 3 breached windows in a row. new: 30.8% errors over 807 requests (ceiling 5%, control 0.0%)",
+  "windows": [
+    "new: 10.5% errors over 879 requests (ceiling 5%, control 0.0%)",
+    "new: 18.7% errors over 858 requests (ceiling 5%, control 0.0%)",
+    "new: 30.8% errors over 807 requests (ceiling 5%, control 0.0%)"
+  ]
+}

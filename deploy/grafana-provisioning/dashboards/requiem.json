@@ -2,7 +2,7 @@
   "uid": "requiem",
   "title": "Requiem: per-variant health",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 3,
   "refresh": "5s",
   "time": {
     "from": "now-15m",
@@ -52,7 +52,24 @@
           "unit": "percentunit",
           "custom": {
             "lineWidth": 2,
-            "fillOpacity": 10
+            "fillOpacity": 10,
+            "thresholdsStyle": {
+              "mode": "line"
+            }
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 0.05
+              }
+            ]
           }
         },
         "overrides": []
@@ -69,7 +86,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (flag_variant) (rate(traces_span_metrics_calls_total{flag_key=\"new_checkout\",status_code=\"STATUS_CODE_ERROR\"}[30s])) / sum by (flag_variant) (rate(traces_span_metrics_calls_total{flag_key=\"new_checkout\"}[30s]))",
+          "expr": "(sum by (flag_variant) (rate(traces_span_metrics_calls_total{flag_key=\"new_checkout\",status_code=\"STATUS_CODE_ERROR\"}[30s])) or 0 * sum by (flag_variant) (rate(traces_span_metrics_calls_total{flag_key=\"new_checkout\"}[30s]))) / sum by (flag_variant) (rate(traces_span_metrics_calls_total{flag_key=\"new_checkout\"}[30s]))",
           "legendFormat": "{{flag_variant}}",
           "datasource": {
             "type": "prometheus",

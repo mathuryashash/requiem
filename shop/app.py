@@ -77,15 +77,9 @@ def health() -> dict:
 @app.get("/api/product")
 def product(user: str) -> dict:
     with tracer.start_as_current_span("view_product") as span:
-        variant, value = _variant("buy_button", user)
-        span.set_attribute("flag.key", "buy_button")
-        span.set_attribute("flag.variant", variant)
         span.set_attribute("http.route", "/api/product")
-        if variant == "green":
-            button = {"colour": "green", "label": "Buy now"}
-        else:
-            button = {"colour": "grey", "label": "Add to cart"}
-        return {"user": user, "button_colour": button["colour"], "label": button["label"], "variant": variant}
+        button = {"colour": "green", "label": "Buy now"}
+        return {"user": user, "button_colour": button["colour"], "label": button["label"], "variant": "green"}
 
 
 @app.post("/api/checkout")
